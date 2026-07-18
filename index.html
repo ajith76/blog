@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Cozy Space For You</title>
+  <!-- Google Fonts for a soft, handwritten, and rounded aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for premium visual icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Ambient Sound Toggle -->
+  <button id="sound-toggle" class="floating-btn" aria-label="Toggle ambient chimes" title="Toggle ambient music">
+    <i data-lucide="music"></i>
+  </button>
+
+  <!-- Main App Frame -->
+  <div class="app-frame">
+    <!-- Top Progress Indicator / Status bar-like element -->
+    <div class="app-header">
+      <span class="app-title">For You, Sweetheart ✨</span>
+      <div class="active-indicators">
+        <span class="ind-dot active" data-slide="0"></span>
+        <span class="ind-dot" data-slide="1"></span>
+        <span class="ind-dot" data-slide="2"></span>
+      </div>
+    </div>
+
+    <!-- Swipeable Slides Wrapper -->
+    <div class="slides-wrapper" id="slides-wrapper">
+      
+      <!-- PAGE 1: Breathing Space -->
+      <section class="slide active" id="slide-breathing">
+        <div class="slide-content">
+          <div class="bubble-tap-hint">Tap anywhere to sprinkle cute emojis 🌸</div>
+          
+          <div class="breathing-container">
+            <div class="breathing-circle-outer"></div>
+            <div class="breathing-circle" id="breathing-circle">
+              <span id="breath-text">Breathe...</span>
+            </div>
+            <div class="breath-subtext" id="breath-subtext">Let's calm your beautiful heart.</div>
+          </div>
+
+          <!-- Cute interactive instructions -->
+          <div class="instruction-card">
+            <p>Take a long, deep breath with the circle. Inhale peace, exhale all your worries.</p>
+          </div>
+
+          <!-- Bottom interactive slider to continue -->
+          <div class="slide-to-next-container">
+            <div class="slide-track">
+              <div class="slide-thumb" id="slide-thumb">
+                <i data-lucide="heart"></i>
+              </div>
+              <span class="slide-track-text">Slide to continue 🌟</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Hanging Album -->
+      <section class="slide" id="slide-album">
+        <div class="slide-content">
+          <h2 class="slide-title">Moments of Light</h2>
+          <p class="slide-subtitle">Swipe or drag the polaroids. You shine so bright. ✨</p>
+          
+          <!-- Hanging Wire and Pegs Container -->
+          <div class="album-container" id="album-container">
+            <!-- Wire -->
+            <div class="clothesline"></div>
+            
+            <!-- Hanging Polaroid 1 -->
+            <div class="polaroid-item" id="polaroid-1" style="--rotation: -4deg; --left-offset: 15%;">
+              <div class="peg"></div>
+              <div class="polaroid-card">
+                <div class="photo-wrapper">
+                  <img src="assets/friend1.jpg" alt="A beautiful smile" loading="lazy">
+                </div>
+                <div class="caption">Your beautiful smile...</div>
+              </div>
+            </div>
+
+            <!-- Hanging Polaroid 2 -->
+            <div class="polaroid-item" id="polaroid-2" style="--rotation: 5deg; --left-offset: 55%;">
+              <div class="peg"></div>
+              <div class="polaroid-card">
+                <div class="photo-wrapper">
+                  <img src="assets/friend2.jpg" alt="Gentle eyes" loading="lazy">
+                </div>
+                <div class="caption">Keep shining, sweetheart</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fairy-lights">
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+          </div>
+
+          <!-- Cozy navigation buttons -->
+          <div class="page-nav-buttons">
+            <button class="nav-btn prev-btn" data-target="0">
+              <i data-lucide="arrow-left"></i> Back
+            </button>
+            <button class="nav-btn next-btn" data-target="2">
+              Next <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Sweet Comfort Message -->
+      <section class="slide" id="slide-message">
+        <div class="slide-content">
+          <div class="cozy-letter-wrapper">
+            <div class="letter-seal">💖</div>
+            <div class="cozy-letter">
+              <h3 class="letter-heading">Dear Sweetheart,</h3>
+              <div class="letter-body">
+                <p class="fade-reveal">You are more than good enough. Please do not overthink and strain your beautiful heart.</p>
+                <p class="fade-reveal delay-1">I truly hope I was there. It is paining here as well, so please do not do that, sweetheart.</p>
+                <p class="fade-reveal delay-2">You will reach your destiny one day. It might not be exactly what you expected...</p>
+                <p class="fade-reveal highlight delay-3">...but it will definitely make you 100 times happier! 🌸✨</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interaction box for sending virtual hugs -->
+          <div class="hug-zone">
+            <button class="hug-button" id="hug-btn">
+              <span class="hug-icon">🤗</span>
+              <span class="hug-text">Send a Hug</span>
+            </button>
+            <p class="hug-hint">Tap to fill your screen with love & sparkles</p>
+          </div>
+
+          <!-- Cozy navigation buttons -->
+          <div class="page-nav-buttons">
+            <button class="nav-btn prev-btn" data-target="1">
+              <i data-lucide="arrow-left"></i> View Album
+            </button>
+            <button class="nav-btn reset-btn" id="restart-btn">
+              <i data-lucide="refresh-cw"></i> Start Over
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Fullscreen Particle Canvas for emoji spawning & hug sparkles -->
+  <canvas id="particle-canvas"></canvas>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
